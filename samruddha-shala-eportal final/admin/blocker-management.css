@@ -1,0 +1,291 @@
+/* Blocker Management Page Styles */
+
+/* Blocker Card Styles */
+.blocker-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    height: 100%;
+    border-left: 4px solid;
+}
+
+.blocker-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.blocker-card.priority-high {
+    border-left-color: var(--danger);
+}
+
+.blocker-card.priority-medium {
+    border-left-color: var(--warning);
+}
+
+.blocker-card.priority-low {
+    border-left-color: var(--info);
+}
+
+.blocker-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.blocker-title {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.25rem;
+}
+
+.blocker-code {
+    font-size: 0.75rem;
+    color: var(--gray);
+}
+
+.blocker-body {
+    padding: 1rem;
+}
+
+.blocker-info {
+    margin-bottom: 1rem;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.info-label {
+    color: var(--gray);
+}
+
+.info-value {
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.blocker-description {
+    background: var(--light);
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin: 0.75rem 0;
+    font-size: 0.875rem;
+    color: var(--gray);
+}
+
+.blocker-footer {
+    padding: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Priority Badges */
+.priority-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.priority-high {
+    background: rgba(245, 101, 101, 0.1);
+    color: var(--danger);
+}
+
+.priority-medium {
+    background: rgba(237, 137, 54, 0.1);
+    color: var(--warning);
+}
+
+.priority-low {
+    background: rgba(66, 153, 225, 0.1);
+    color: var(--info);
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-new {
+    background: rgba(66, 153, 225, 0.1);
+    color: var(--info);
+}
+
+.status-in_progress {
+    background: rgba(237, 137, 54, 0.1);
+    color: var(--warning);
+}
+
+.status-escalated {
+    background: rgba(245, 101, 101, 0.1);
+    color: var(--danger);
+}
+
+.status-resolved {
+    background: rgba(72, 187, 120, 0.1);
+    color: var(--success);
+}
+
+/* Timeline in Modal */
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid white;
+}
+
+.timeline-item.status-update::before {
+    background: var(--warning);
+}
+
+.timeline-item.resolution::before {
+    background: var(--success);
+}
+
+.timeline-date {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-desc {
+    font-size: 0.875rem;
+    color: var(--gray);
+}
+
+/* Comments Section */
+.comments-section {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.comment-item {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.comment-author {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--dark);
+}
+
+.comment-date {
+    font-size: 0.75rem;
+    color: var(--gray);
+}
+
+.comment-text {
+    font-size: 0.875rem;
+    color: var(--gray);
+    line-height: 1.4;
+}
+
+/* Work Context Card */
+.work-context {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.work-context h6 {
+    color: white;
+    margin-bottom: 0.75rem;
+}
+
+.work-context .info-row {
+    color: rgba(255,255,255,0.9);
+}
+
+/* Stats Cards Animation */
+.stat-card {
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .blocker-footer {
+        flex-direction: column;
+    }
+    
+    .blocker-footer .btn {
+        width: 100%;
+    }
+    
+    .info-row {
+        flex-direction: column;
+    }
+    
+    .info-label {
+        margin-bottom: 0.25rem;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.blocker-card {
+    animation: fadeIn 0.3s ease;
+}

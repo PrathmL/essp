@@ -1,0 +1,226 @@
+/* Sachiv Work Requests Styles */
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-pending_at_clerk {
+    background: rgba(66, 153, 225, 0.1);
+    color: #4299e1;
+}
+
+.status-pending_at_admin {
+    background: rgba(237, 137, 54, 0.1);
+    color: #ed8936;
+}
+
+.status-approved {
+    background: rgba(72, 187, 120, 0.1);
+    color: #48bb78;
+}
+
+.status-rejected {
+    background: rgba(245, 101, 101, 0.1);
+    color: #f56565;
+}
+
+/* Priority Badges */
+.priority-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.priority-Urgent {
+    background: rgba(245, 101, 101, 0.1);
+    color: #f56565;
+}
+
+.priority-High {
+    background: rgba(237, 137, 54, 0.1);
+    color: #ed8936;
+}
+
+.priority-Medium {
+    background: rgba(66, 153, 225, 0.1);
+    color: #4299e1;
+}
+
+.priority-Low {
+    background: rgba(113, 128, 150, 0.1);
+    color: #718096;
+}
+
+/* Request Details Modal */
+.details-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.details-section:last-child {
+    border-bottom: none;
+}
+
+.details-section h6 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.info-row {
+    display: flex;
+    margin-bottom: 0.75rem;
+}
+
+.info-label {
+    width: 140px;
+    font-weight: 500;
+    color: var(--gray);
+}
+
+.info-value {
+    flex: 1;
+    color: var(--dark);
+}
+
+/* Photo Gallery */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Quotation Table */
+.quotation-table {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.quotation-table table {
+    margin-bottom: 0;
+}
+
+.quotation-table th {
+    background: var(--light);
+    font-weight: 600;
+}
+
+.total-amount {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: right;
+    margin-top: 1rem;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid white;
+}
+
+.timeline-date {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-desc {
+    font-size: 0.875rem;
+    color: var(--gray);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .info-row {
+        flex-direction: column;
+    }
+    
+    .info-label {
+        width: 100%;
+        margin-bottom: 0.25rem;
+    }
+    
+    .photo-gallery {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .requests-table {
+        min-width: 700px;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.request-row {
+    animation: fadeIn 0.3s ease;
+}

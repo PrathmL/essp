@@ -1,0 +1,148 @@
+/* Clerk Work Support Styles */
+
+/* Work Card */
+.work-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.work-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.work-card-header {
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+}
+
+.work-code {
+    font-size: 0.875rem;
+    opacity: 0.9;
+    margin-bottom: 0.5rem;
+}
+
+.work-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.work-card-body {
+    padding: 1rem;
+}
+
+.progress-section {
+    margin: 1rem 0;
+}
+
+.material-list {
+    margin: 1rem 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.material-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+
+.material-name {
+    font-weight: 500;
+}
+
+.material-stock {
+    color: var(--gray);
+}
+
+.stock-status {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.stock-available {
+    background: rgba(72, 187, 120, 0.1);
+    color: var(--success);
+}
+
+.stock-low {
+    background: rgba(237, 137, 54, 0.1);
+    color: var(--warning);
+}
+
+.stock-critical {
+    background: rgba(245, 101, 101, 0.1);
+    color: var(--danger);
+}
+
+.work-card-footer {
+    padding: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+/* Availability Card */
+.availability-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid;
+}
+
+.availability-card.available {
+    border-left-color: var(--success);
+}
+
+.availability-card.low {
+    border-left-color: var(--warning);
+}
+
+.availability-card.critical {
+    border-left-color: var(--danger);
+}
+
+/* Consumption Form */
+.consumption-form {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .work-card-footer {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .work-card-footer .btn {
+        width: 100%;
+    }
+    
+    .material-item {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.work-card {
+    animation: fadeIn 0.3s ease;
+}

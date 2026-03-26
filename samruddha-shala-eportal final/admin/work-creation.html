@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Work Creation - Admin | Samruddha Shala</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.7.3/dragula.min.css">
+    
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="../common/css/common.css">
+    <link rel="stylesheet" href="../common/css/navbar.css">
+    <link rel="stylesheet" href="../common/css/sidebar.css">
+    <link rel="stylesheet" href="../common/css/footer.css">
+    
+    <!-- Page Specific CSS -->
+    <link rel="stylesheet" href="work-creation.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Navbar -->
+        <div id="navbar-container"></div>
+        
+        <!-- Page Content -->
+        <div class="page-content">
+            <div class="container-fluid p-4">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="mb-1"><i class="fas fa-plus-circle me-2 text-primary"></i>Work Creation</h4>
+                        <p class="text-muted mb-0">Create new work from approved requests with stages and fund allocation</p>
+                    </div>
+                </div>
+                
+                <!-- Work Creation Form -->
+                <div class="row">
+                    <div class="col-lg-8">
+                        <!-- Select Approved Request -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h6><i class="fas fa-clipboard-list me-2"></i>Select Approved Request</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <select class="form-select" id="requestSelect" onchange="loadRequestDetails()">
+                                            <option value="">Select an approved work request...</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button class="btn btn-outline-primary w-100" onclick="refreshRequests()">
+                                            <i class="fas fa-sync-alt me-2"></i>Refresh
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Request Details Preview -->
+                        <div class="card mb-4" id="requestPreview" style="display: none;">
+                            <div class="card-header">
+                                <h6><i class="fas fa-info-circle me-2"></i>Request Details</h6>
+                            </div>
+                            <div class="card-body" id="requestPreviewContent">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+                        
+                        <!-- Work Information Form -->
+                        <div class="card mb-4" id="workForm" style="display: none;">
+                            <div class="card-header">
+                                <h6><i class="fas fa-tasks me-2"></i>Work Information</h6>
+                            </div>
+                            <div class="card-body">
+                                <form id="workInfoForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Work Code *</label>
+                                            <input type="text" class="form-control" id="workCode" readonly>
+                                            <small class="text-muted">Auto-generated</small>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Work Title *</label>
+                                            <input type="text" class="form-control" id="workTitle" required>
+                                        </div>
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label">Description *</label>
+                                            <textarea class="form-control" id="workDescription" rows="3" required></textarea>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Work Type *</label>
+                                            <select class="form-select" id="workType" required>
+                                                <option value="Maintenance">Maintenance</option>
+                                                <option value="Repair">Repair</option>
+                                                <option value="New Construction">New Construction</option>
+                                                <option value="Renovation">Renovation</option>
+                                                <option value="Emergency">Emergency</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Category *</label>
+                                            <select class="form-select" id="workCategory" required>
+                                                <option value="Building">Building</option>
+                                                <option value="Electrical">Electrical</option>
+                                                <option value="Plumbing">Plumbing</option>
+                                                <option value="Painting">Painting</option>
+                                                <option value="Sanitation">Sanitation</option>
+                                                <option value="Furniture">Furniture</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Expected Start Date</label>
+                                            <input type="date" class="form-control" id="startDate">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Expected Completion Date</label>
+                                            <input type="date" class="form-control" id="completionDate">
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <!-- Stage Management -->
+                        <div class="card mb-4" id="stageForm" style="display: none;">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6><i class="fas fa-layer-group me-2"></i>Work Stages</h6>
+                                <button class="btn btn-sm btn-primary" onclick="addStage()">
+                                    <i class="fas fa-plus me-1"></i>Add Stage
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div id="stagesContainer">
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        Add stages to break down the work. Each stage must have a weightage percentage that sums to 100%.
+                                    </div>
+                                </div>
+                                <div class="mt-3 p-3 bg-light rounded" id="weightageSummary">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <strong>Total Weightage:</strong>
+                                        <span id="totalWeightage" class="h5 mb-0">0%</span>
+                                    </div>
+                                    <div class="progress mt-2" style="height: 10px;">
+                                        <div id="weightageProgress" class="progress-bar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Fund Allocation -->
+                        <div class="card mb-4" id="fundForm" style="display: none;">
+                            <div class="card-header">
+                                <h6><i class="fas fa-rupee-sign me-2"></i>Fund Allocation</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Total Sanctioned Amount *</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" id="totalAmount" 
+                                                   onchange="updateFundSummary()" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Contingency Fund (%)</label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="contingencyPercent" 
+                                                   value="5" onchange="updateFundSummary()">
+                                            <span class="input-group-text">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Fund Sources *</label>
+                                    <div id="fundSourcesContainer">
+                                        <div class="fund-source-item mb-2">
+                                            <div class="row g-2">
+                                                <div class="col-md-5">
+                                                    <input type="text" class="form-control" placeholder="Source name" value="Government Grant">
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <div class="input-group">
+                                                        <span class="input-group-text">₹</span>
+                                                        <input type="number" class="form-control fund-amount" 
+                                                               placeholder="Amount" onchange="updateFundSummary()">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <button class="btn btn-danger btn-sm" onclick="removeFundSource(this)">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addFundSource()">
+                                        <i class="fas fa-plus me-1"></i>Add Fund Source
+                                    </button>
+                                </div>
+                                
+                                <div class="fund-summary">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="summary-card">
+                                                <div class="summary-label">Total Allocated</div>
+                                                <div class="summary-value" id="allocatedAmount">₹0</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="summary-card">
+                                                <div class="summary-label">Contingency</div>
+                                                <div class="summary-value" id="contingencyAmount">₹0</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="summary-card">
+                                                <div class="summary-label">Total with Contingency</div>
+                                                <div class="summary-value" id="totalWithContingency">₹0</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Review & Create -->
+                        <div class="card mb-4" id="reviewSection" style="display: none;">
+                            <div class="card-header">
+                                <h6><i class="fas fa-check-circle me-2"></i>Review & Create Work</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-warning" id="validationAlert" style="display: none;">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <span id="validationMessage"></span>
+                                </div>
+                                <div class="d-flex gap-3">
+                                    <button class="btn btn-secondary" onclick="resetForm()">
+                                        <i class="fas fa-undo me-2"></i>Reset
+                                    </button>
+                                    <button class="btn btn-primary flex-grow-1" onclick="createWork()">
+                                        <i class="fas fa-save me-2"></i>Create Work
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sidebar Info -->
+                    <div class="col-lg-4">
+                        <!-- Quick Stats -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h6><i class="fas fa-chart-simple me-2"></i>Quick Stats</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="stat-item">
+                                    <div class="stat-label">Total Approved Requests</div>
+                                    <div class="stat-number" id="totalApproved">0</div>
+                                </div>
+                                <div class="stat-item mt-3">
+                                    <div class="stat-label">Works Created This Month</div>
+                                    <div class="stat-number" id="worksCreated">0</div>
+                                </div>
+                                <div class="stat-item mt-3">
+                                    <div class="stat-label">Total Funds Allocated</div>
+                                    <div class="stat-number" id="totalFunds">₹0</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tips -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h6><i class="fas fa-lightbulb me-2"></i>Tips</h6>
+                            </div>
+                            <div class="card-body">
+                                <ul class="tips-list">
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Break work into logical stages</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Ensure stage weightages sum to 100%</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Allocate funds from appropriate sources</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Keep contingency for unforeseen expenses</li>
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Set realistic completion dates</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div id="footer-container"></div>
+    </div>
+    
+    <!-- Add Stage Modal -->
+    <div class="modal fade" id="addStageModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-plus-circle me-2"></i>Add Work Stage</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="stageForm">
+                        <div class="mb-3">
+                            <label class="form-label">Stage Name *</label>
+                            <input type="text" class="form-control" id="stageName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="stageDescription" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Weightage (%) *</label>
+                            <input type="number" class="form-control" id="stageWeightage" min="0" max="100" step="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Estimated Duration (Days)</label>
+                            <input type="number" class="form-control" id="stageDuration" min="1">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveStage()">Add Stage</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Edit Stage Modal -->
+    <div class="modal fade" id="editStageModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Edit Stage</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editStageForm">
+                        <input type="hidden" id="editStageIndex">
+                        <div class="mb-3">
+                            <label class="form-label">Stage Name *</label>
+                            <input type="text" class="form-control" id="editStageName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="editStageDescription" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Weightage (%) *</label>
+                            <input type="number" class="form-control" id="editStageWeightage" min="0" max="100" step="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Estimated Duration (Days)</label>
+                            <input type="number" class="form-control" id="editStageDuration">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="updateStage()">Update Stage</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.7.3/dragula.min.js"></script>
+    
+    <!-- Common JS -->
+    <script src="../common/js/auth.js"></script>
+    <script src="../common/js/components.js"></script>
+    <script src="../common/js/sidebar-config.js"></script>
+    <script src="../common/js/mock-data.js"></script>
+    
+    <!-- Page Specific JS -->
+    <script src="work-creation.js"></script>
+</body>
+</html>

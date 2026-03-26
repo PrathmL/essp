@@ -1,0 +1,160 @@
+/* Reports Page Styles */
+
+/* Report Cards */
+.report-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+}
+
+/* KPI Cards */
+.kpi-card {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.kpi-value {
+    font-size: 1.75rem;
+    font-weight: bold;
+}
+
+.kpi-label {
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+
+/* Ranking Table */
+.ranking-table {
+    width: 100%;
+}
+
+.ranking-table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.ranking-table tbody tr:hover {
+    background: var(--light);
+}
+
+.ranking-table .rank-1 {
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), transparent);
+}
+
+.ranking-table .rank-2 {
+    background: linear-gradient(90deg, rgba(192, 192, 192, 0.1), transparent);
+}
+
+.ranking-table .rank-3 {
+    background: linear-gradient(90deg, rgba(205, 127, 50, 0.1), transparent);
+}
+
+.medal {
+    font-size: 1.25rem;
+}
+
+.medal-gold {
+    color: #ffd700;
+}
+
+.medal-silver {
+    color: #c0c0c0;
+}
+
+.medal-bronze {
+    color: #cd7f32;
+}
+
+/* Progress Bar in Tables */
+.progress-sm {
+    height: 6px;
+}
+
+/* Blocker Type Chart */
+.blocker-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.blocker-stat-item {
+    flex: 1;
+    min-width: 150px;
+    background: var(--light);
+    border-radius: 8px;
+    padding: 0.75rem;
+    text-align: center;
+}
+
+.blocker-stat-value {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.blocker-stat-label {
+    font-size: 0.75rem;
+    color: var(--gray);
+}
+
+/* Executive Summary */
+.summary-section {
+    margin-bottom: 2rem;
+}
+
+.summary-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+}
+
+.summary-highlight {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.highlight-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* Print Styles */
+@media print {
+    .sidebar, .top-navbar, .footer, .btn, .nav-tabs, .card-header .btn {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+    
+    body {
+        background: white !important;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .kpi-value {
+        font-size: 1.25rem;
+    }
+    
+    .blocker-stat-item {
+        min-width: 100%;
+    }
+}

@@ -1,0 +1,186 @@
+/* Work Creation Page Styles */
+.stat-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--gray);
+    margin-bottom: 0.25rem;
+}
+
+.stat-number {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+/* Stage Management */
+.stage-item {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    transition: all 0.3s ease;
+    cursor: move;
+}
+
+.stage-item:hover {
+    background: white;
+    box-shadow: var(--shadow-sm);
+    transform: translateX(5px);
+}
+
+.stage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.stage-name {
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.stage-weightage {
+    font-size: 0.875rem;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.stage-description {
+    font-size: 0.875rem;
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+}
+
+.stage-duration {
+    font-size: 0.75rem;
+    color: var(--gray);
+}
+
+.stage-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.stage-actions .btn-sm {
+    padding: 0.25rem 0.5rem;
+}
+
+.drag-handle {
+    cursor: move;
+    color: var(--gray);
+    margin-right: 0.75rem;
+}
+
+/* Fund Sources */
+.fund-source-item {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.fund-summary {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border);
+}
+
+.summary-card {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.summary-label {
+    font-size: 0.75rem;
+    opacity: 0.9;
+    margin-bottom: 0.5rem;
+}
+
+.summary-value {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+/* Tips List */
+.tips-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tips-list li {
+    padding: 0.5rem 0;
+    font-size: 0.875rem;
+    color: var(--gray);
+}
+
+/* Weightage Progress */
+.weightage-warning {
+    color: var(--danger);
+    font-weight: 500;
+}
+
+.weightage-success {
+    color: var(--success);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stage-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .stage-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .fund-source-item .row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .fund-source-item .col-md-2 {
+        text-align: right;
+    }
+    
+    .summary-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Dragula Styles */
+.gu-mirror {
+    position: fixed !important;
+    margin: 0 !important;
+    z-index: 9999 !important;
+    opacity: 0.8;
+    list-style-type: none;
+}
+
+.gu-hide {
+    display: none !important;
+}
+
+.gu-unselectable {
+    user-select: none !important;
+}
+
+.gu-transit {
+    opacity: 0.2;
+    background: var(--primary);
+}

@@ -1,0 +1,173 @@
+/* Sachiv Work Monitoring Styles */
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-active { background: rgba(102,126,234,0.1); color: #667eea; }
+.status-in_progress { background: rgba(102,126,234,0.1); color: #667eea; }
+.status-on_hold { background: rgba(237,137,54,0.1); color: #ed8936; }
+.status-completed { background: rgba(72,187,120,0.1); color: #48bb78; }
+
+/* Update Status */
+.update-on-time { color: #48bb78; }
+.update-overdue { color: #f56565; font-weight: bold; }
+
+/* Work Details Modal */
+.details-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.details-section:last-child {
+    border-bottom: none;
+}
+
+.details-section h6 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.info-row {
+    display: flex;
+    margin-bottom: 0.75rem;
+}
+
+.info-label {
+    width: 140px;
+    font-weight: 500;
+    color: var(--gray);
+}
+
+.info-value {
+    flex: 1;
+    color: var(--dark);
+}
+
+/* Stage Items */
+.stage-item {
+    margin-bottom: 1rem;
+}
+
+.stage-name {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.stage-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stage-progress .progress {
+    flex: 1;
+    height: 8px;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid white;
+}
+
+.timeline-date {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-desc {
+    font-size: 0.875rem;
+    color: var(--gray);
+}
+
+/* Fund Summary */
+.fund-summary {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.fund-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.fund-label {
+    color: var(--gray);
+}
+
+.fund-value {
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .info-row {
+        flex-direction: column;
+    }
+    
+    .info-label {
+        width: 100%;
+        margin-bottom: 0.25rem;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .works-table {
+        min-width: 600px;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.work-row {
+    animation: fadeIn 0.3s ease;
+}

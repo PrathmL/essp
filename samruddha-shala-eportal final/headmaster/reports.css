@@ -1,0 +1,14 @@
+/* Head Master Reports Styles */
+.kpi-card { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-radius: 12px; padding: 1rem; text-align: center; }
+.kpi-value { font-size: 1.75rem; font-weight: bold; }
+.kpi-label { font-size: 0.75rem; opacity: 0.9; }
+.work-list { max-height: 300px; overflow-y: auto; }
+.work-item { padding: 0.75rem; border-bottom: 1px solid var(--border); }
+.work-title { font-weight: 500; margin-bottom: 0.25rem; }
+.work-meta { font-size: 0.75rem; color: var(--gray); }
+.summary-section { margin-bottom: 2rem; }
+.summary-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border); }
+.summary-highlight { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-radius: 12px; padding: 1rem; text-align: center; }
+.highlight-number { font-size: 2rem; font-weight: bold; }
+@media (max-width: 768px) { .kpi-value { font-size: 1.25rem; } .highlight-number { font-size: 1.5rem; } }
+@media print { .sidebar, .top-navbar, .footer, .btn, .nav-tabs { display: none !important; } .main-content { margin-left: 0 !important; } .card { box-shadow: none !important; border: 1px solid #ddd !important; } }

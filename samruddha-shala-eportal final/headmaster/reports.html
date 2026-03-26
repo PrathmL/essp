@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Reports - Head Master | Samruddha Shala</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="../common/css/common.css">
+    <link rel="stylesheet" href="../common/css/navbar.css">
+    <link rel="stylesheet" href="../common/css/sidebar.css">
+    <link rel="stylesheet" href="../common/css/footer.css">
+    
+    <!-- Page Specific CSS -->
+    <link rel="stylesheet" href="reports.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Navbar -->
+        <div id="navbar-container"></div>
+        
+        <!-- Page Content -->
+        <div class="page-content">
+            <div class="container-fluid p-4">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="mb-1"><i class="fas fa-file-alt me-2 text-primary"></i>School Reports</h4>
+                        <p class="text-muted mb-0">Generate and export reports for your school</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline-primary me-2" onclick="scheduleReport()">
+                            <i class="fas fa-clock me-2"></i>Schedule Report
+                        </button>
+                        <button class="btn btn-primary" onclick="generateReport()">
+                            <i class="fas fa-chart-line me-2"></i>Generate Report
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Report Type Tabs -->
+                <ul class="nav nav-tabs mb-4" id="reportTabs" role="tablist">
+                    <li class="nav-item"><button class="nav-link active" id="work-tab" data-bs-toggle="tab" data-bs-target="#work" type="button"><i class="fas fa-tasks me-2"></i>Work Reports</button></li>
+                    <li class="nav-item"><button class="nav-link" id="financial-tab" data-bs-toggle="tab" data-bs-target="#financial" type="button"><i class="fas fa-rupee-sign me-2"></i>Financial Reports</button></li>
+                    <li class="nav-item"><button class="nav-link" id="performance-tab" data-bs-toggle="tab" data-bs-target="#performance" type="button"><i class="fas fa-chart-line me-2"></i>Performance Report</button></li>
+                    <li class="nav-item"><button class="nav-link" id="summary-tab" data-bs-toggle="tab" data-bs-target="#summary" type="button"><i class="fas fa-chart-pie me-2"></i>School Summary</button></li>
+                </ul>
+                
+                <div class="tab-content">
+                    <!-- Work Reports Tab -->
+                    <div class="tab-pane fade show active" id="work" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header"><h6><i class="fas fa-filter me-2"></i>Report Filters</h6></div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-4"><label>Date Range</label><select class="form-select" id="workDateRange" onchange="toggleCustomDate()"><option value="month">Last 30 Days</option><option value="quarter">Last Quarter</option><option value="year">Last Year</option><option value="custom">Custom Range</option></select></div>
+                                    <div class="col-md-3" id="fromDateDiv" style="display:none;"><label>From Date</label><input type="date" class="form-control" id="fromDate"></div>
+                                    <div class="col-md-3" id="toDateDiv" style="display:none;"><label>To Date</label><input type="date" class="form-control" id="toDate"></div>
+                                    <div class="col-md-2"><label>Status</label><select class="form-select" id="workStatus"><option value="all">All Status</option><option value="completed">Completed</option><option value="in_progress">In Progress</option></select></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card mt-4">
+                            <div class="card-header d-flex justify-content-between"><h6><i class="fas fa-chart-bar me-2"></i>Work Completion Report</h6>
+                                <div><button class="btn btn-sm btn-outline-primary" onclick="exportReport('work','pdf')"><i class="fas fa-file-pdf me-1"></i>PDF</button>
+                                <button class="btn btn-sm btn-outline-success" onclick="exportReport('work','excel')"><i class="fas fa-file-excel me-1"></i>Excel</button>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="printReport()"><i class="fas fa-print me-1"></i>Print</button></div>
+                            </div>
+                            <div class="card-body" id="workReportContent"><div class="text-center py-5"><i class="fas fa-spinner fa-spin fa-2x"></i><p>Loading...</p></div></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Financial Reports Tab -->
+                    <div class="tab-pane fade" id="financial" role="tabpanel">
+                        <div class="card"><div class="card-header"><h6><i class="fas fa-filter me-2"></i>Report Filters</h6></div>
+                        <div class="card-body"><div class="row g-3"><div class="col-md-6"><label>Financial Year</label><select class="form-select" id="financialYear"><option value="2023-24">2023-24</option><option value="2022-23">2022-23</option></select></div>
+                        <div class="col-md-6"><label>Work Type</label><select class="form-select" id="financialType"><option value="all">All Works</option><option value="completed">Completed Works</option><option value="in_progress">In Progress</option></select></div></div></div></div>
+                        <div class="card mt-4"><div class="card-header d-flex justify-content-between"><h6><i class="fas fa-chart-line me-2"></i>Financial Report</h6>
+                        <div><button class="btn btn-sm btn-outline-primary" onclick="exportReport('financial','pdf')"><i class="fas fa-file-pdf me-1"></i>PDF</button>
+                        <button class="btn btn-sm btn-outline-success" onclick="exportReport('financial','excel')"><i class="fas fa-file-excel me-1"></i>Excel</button></div></div>
+                        <div class="card-body" id="financialReportContent"><div class="text-center py-5"><i class="fas fa-spinner fa-spin fa-2x"></i><p>Loading...</p></div></div></div>
+                    </div>
+                    
+                    <!-- Performance Report Tab -->
+                    <div class="tab-pane fade" id="performance" role="tabpanel">
+                        <div class="card"><div class="card-header"><h6><i class="fas fa-filter me-2"></i>Report Filters</h6></div>
+                        <div class="card-body"><div class="row g-3"><div class="col-md-6"><label>Period</label><select class="form-select" id="performancePeriod"><option value="month">Monthly</option><option value="quarter">Quarterly</option><option value="year">Yearly</option></select></div>
+                        <div class="col-md-6"><label>Metric</label><select class="form-select" id="performanceMetric"><option value="progress">Progress Rate</option><option value="updates">Update Compliance</option><option value="quality">Quality Score</option></select></div></div></div></div>
+                        <div class="card mt-4"><div class="card-header d-flex justify-content-between"><h6><i class="fas fa-chart-line me-2"></i>Performance Report</h6>
+                        <div><button class="btn btn-sm btn-outline-primary" onclick="exportReport('performance','pdf')"><i class="fas fa-file-pdf me-1"></i>PDF</button>
+                        <button class="btn btn-sm btn-outline-success" onclick="exportReport('performance','excel')"><i class="fas fa-file-excel me-1"></i>Excel</button></div></div>
+                        <div class="card-body" id="performanceReportContent"><div class="text-center py-5"><i class="fas fa-spinner fa-spin fa-2x"></i><p>Loading...</p></div></div></div>
+                    </div>
+                    
+                    <!-- School Summary Tab -->
+                    <div class="tab-pane fade" id="summary" role="tabpanel">
+                        <div class="card"><div class="card-header d-flex justify-content-between"><h6><i class="fas fa-chart-pie me-2"></i>School Executive Summary</h6>
+                        <button class="btn btn-sm btn-outline-primary" onclick="exportReport('summary','pdf')"><i class="fas fa-file-pdf me-1"></i>Export PDF</button></div>
+                        <div class="card-body" id="summaryReportContent"><div class="text-center py-5"><i class="fas fa-spinner fa-spin fa-2x"></i><p>Loading...</p></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div id="footer-container"></div>
+    </div>
+    
+    <!-- Schedule Report Modal -->
+    <div class="modal fade" id="scheduleModal" tabindex="-1">
+        <div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title"><i class="fas fa-clock me-2"></i>Schedule Report</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body"><form><div class="mb-3"><label>Report Type</label><select class="form-select" id="scheduleType"><option value="work">Work Report</option><option value="financial">Financial Report</option><option value="performance">Performance Report</option></select></div>
+        <div class="mb-3"><label>Frequency</label><select class="form-select" id="scheduleFreq"><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option></select></div>
+        <div class="mb-3"><label>Recipients (Email)</label><input type="email" class="form-control" id="scheduleEmails" placeholder="hm@school.edu, clerk@school.edu"></div>
+        <div class="mb-3"><label>Format</label><select class="form-select" id="scheduleFormat"><option value="pdf">PDF</option><option value="excel">Excel</option></select></div></form></div>
+        <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="confirmSchedule()">Schedule</button></div></div></div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Common JS -->
+    <script src="../common/js/auth.js"></script>
+    <script src="../common/js/components.js"></script>
+    <script src="../common/js/sidebar-config.js"></script>
+    <script src="../common/js/mock-data.js"></script>
+    
+    <!-- Page Specific JS -->
+    <script src="reports.js"></script>
+</body>
+</html>

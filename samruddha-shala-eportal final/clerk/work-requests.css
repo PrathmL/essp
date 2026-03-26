@@ -1,0 +1,128 @@
+/* Clerk Work Requests Styles */
+
+/* Priority Badges */
+.priority-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.priority-urgent {
+    background: rgba(245, 101, 101, 0.1);
+    color: var(--danger);
+}
+
+.priority-high {
+    background: rgba(237, 137, 54, 0.1);
+    color: var(--warning);
+}
+
+.priority-medium {
+    background: rgba(66, 153, 225, 0.1);
+    color: var(--info);
+}
+
+.priority-low {
+    background: rgba(113, 128, 150, 0.1);
+    color: var(--gray);
+}
+
+/* Quotation Modal Styles */
+.request-info {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.materials-table {
+    margin-top: 1rem;
+}
+
+.material-row {
+    margin-bottom: 0.5rem;
+}
+
+.add-material-row {
+    background: var(--light);
+    padding: 0.75rem;
+    border-radius: 8px;
+}
+
+.labor-section {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.labor-row {
+    margin-bottom: 0.5rem;
+}
+
+.quotation-summary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.summary-total {
+    font-size: 1.25rem;
+    font-weight: bold;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+}
+
+/* Photo Gallery */
+.photo-gallery {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.photo-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .summary-row {
+        flex-direction: column;
+        text-align: right;
+    }
+    
+    .material-row .row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .labor-row .row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.request-row {
+    animation: fadeIn 0.3s ease;
+}

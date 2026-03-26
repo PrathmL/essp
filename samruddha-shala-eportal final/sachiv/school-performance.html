@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>School Performance - Sachiv | Samruddha Shala</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="../common/css/common.css">
+    <link rel="stylesheet" href="../common/css/navbar.css">
+    <link rel="stylesheet" href="../common/css/sidebar.css">
+    <link rel="stylesheet" href="../common/css/footer.css">
+    
+    <!-- Page Specific CSS -->
+    <link rel="stylesheet" href="school-performance.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Navbar -->
+        <div id="navbar-container"></div>
+        
+        <!-- Page Content -->
+        <div class="page-content">
+            <div class="container-fluid p-4">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="mb-1"><i class="fas fa-chart-line me-2 text-primary"></i>School Performance</h4>
+                        <p class="text-muted mb-0">Monitor and analyze performance of schools in your taluka</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline-primary me-2" onclick="exportPerformanceData()">
+                            <i class="fas fa-download me-2"></i>Export
+                        </button>
+                        <button class="btn btn-primary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt me-2"></i>Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Overall Stats Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="stat-value" id="avgCompletionRate">0%</div>
+                            <div class="stat-label">Avg. Completion Rate</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-value" id="avgUpdateCompliance">0%</div>
+                            <div class="stat-label">Update Compliance</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-value" id="avgQualityScore">0/10</div>
+                            <div class="stat-label">Avg. Quality Score</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-value" id="topPerformer">--</div>
+                            <div class="stat-label">Top Performer</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-4" id="performanceTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="ranking-tab" data-bs-toggle="tab" data-bs-target="#ranking" type="button" role="tab">
+                            <i class="fas fa-ranking-star me-2"></i>School Rankings
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="analytics-tab" data-bs-toggle="tab" data-bs-target="#analytics" type="button" role="tab">
+                            <i class="fas fa-chart-simple me-2"></i>Performance Analytics
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="trends-tab" data-bs-toggle="tab" data-bs-target="#trends" type="button" role="tab">
+                            <i class="fas fa-chart-line me-2"></i>Trends & Insights
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="comparison-tab" data-bs-toggle="tab" data-bs-target="#comparison" type="button" role="tab">
+                            <i class="fas fa-chart-bar me-2"></i>School Comparison
+                        </button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content">
+                    <!-- Rankings Tab -->
+                    <div class="tab-pane fade show active" id="ranking" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6><i class="fas fa-ranking-star me-2"></i>School Performance Rankings</h6>
+                                <div>
+                                    <select class="form-select form-select-sm" id="rankSortBy" onchange="renderRankings()" style="width: auto; display: inline-block;">
+                                        <option value="completion">Sort by Completion Rate</option>
+                                        <option value="updates">Sort by Update Compliance</option>
+                                        <option value="quality">Sort by Quality Score</option>
+                                        <option value="works">Sort by Works Completed</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-container">
+                                    <table class="table ranking-table" id="rankingTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Rank</th>
+                                                <th>School Name</th>
+                                                <th>Works Completed</th>
+                                                <th>Total Works</th>
+                                                <th>Completion Rate</th>
+                                                <th>Update Compliance</th>
+                                                <th>Quality Score</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </thead>
+                                        <tbody id="rankingTableBody">
+                                            发展<td colspan="9" class="text-center">Loading...发展
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Analytics Tab -->
+                    <div class="tab-pane fade" id="analytics" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h6><i class="fas fa-chart-bar me-2"></i>Performance Metrics by School</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="performanceChart" height="300"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h6><i class="fas fa-chart-pie me-2"></i>Performance Distribution</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="distributionChart" height="250"></canvas>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6><i class="fas fa-chart-line me-2"></i>Key Metrics</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="metric-item">
+                                            <div class="metric-label">Highest Completion Rate</div>
+                                            <div class="metric-value" id="highestCompletion">--</div>
+                                        </div>
+                                        <div class="metric-item">
+                                            <div class="metric-label">Lowest Completion Rate</div>
+                                            <div class="metric-value" id="lowestCompletion">--</div>
+                                        </div>
+                                        <div class="metric-item">
+                                            <div class="metric-label">Most Improved School</div>
+                                            <div class="metric-value" id="mostImproved">--</div>
+                                        </div>
+                                        <div class="metric-item">
+                                            <div class="metric-label">Schools Needing Attention</div>
+                                            <div class="metric-value" id="needsAttention">0</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Trends Tab -->
+                    <div class="tab-pane fade" id="trends" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h6><i class="fas fa-chart-line me-2"></i>Monthly Performance Trend</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="trendChart" height="300"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h6><i class="fas fa-lightbulb me-2"></i>Insights</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="insightsList">
+                                            <div class="insight-item">
+                                                <i class="fas fa-arrow-up text-success me-2"></i>
+                                                <span>Overall completion rate increased by 8% this quarter</span>
+                                            </div>
+                                            <div class="insight-item">
+                                                <i class="fas fa-chart-line text-primary me-2"></i>
+                                                <span>Update compliance improved by 12% in last 3 months</span>
+                                            </div>
+                                            <div class="insight-item">
+                                                <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                                <span>2 schools have below 50% completion rate</span>
+                                            </div>
+                                            <div class="insight-item">
+                                                <i class="fas fa-star text-warning me-2"></i>
+                                                <span>ZP School Pune consistently top performer for 6 months</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h6><i class="fas fa-chart-line me-2"></i>School-wise Monthly Progress</h6>
+                            </div>
+                            <div class="card-body">
+                                <select class="form-select mb-3" id="schoolTrendSelect" onchange="updateTrendChart()">
+                                    <option value="all">All Schools</option>
+                                </select>
+                                <canvas id="schoolTrendChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Comparison Tab -->
+                    <div class="tab-pane fade" id="comparison" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6><i class="fas fa-chart-bar me-2"></i>Compare Schools</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-4">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Select School 1</label>
+                                        <select class="form-select" id="compareSchool1" onchange="updateComparison()">
+                                            <option value="">Select School</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Select School 2</label>
+                                        <select class="form-select" id="compareSchool2" onchange="updateComparison()">
+                                            <option value="">Select School</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Metric</label>
+                                        <select class="form-select" id="compareMetric" onchange="updateComparison()">
+                                            <option value="completion">Completion Rate</option>
+                                            <option value="updates">Update Compliance</option>
+                                            <option value="quality">Quality Score</option>
+                                            <option value="works">Works Completed</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="comparisonChartContainer">
+                                    <canvas id="comparisonChart" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div id="footer-container"></div>
+    </div>
+    
+    <!-- School Details Modal -->
+    <div class="modal fade" id="schoolDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-school me-2"></i>School Performance Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="schoolDetailsContent"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="sendFeedback()">
+                        <i class="fas fa-envelope me-2"></i>Send Feedback
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Common JS -->
+    <script src="../common/js/auth.js"></script>
+    <script src="../common/js/components.js"></script>
+    <script src="../common/js/sidebar-config.js"></script>
+    <script src="../common/js/mock-data.js"></script>
+    
+    <!-- Page Specific JS -->
+    <script src="school-performance.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+/* Head Master Work Requests Styles */
+
+/* Priority Badges */
+.priority-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.priority-Urgent {
+    background: rgba(245, 101, 101, 0.1);
+    color: var(--danger);
+}
+
+.priority-High {
+    background: rgba(237, 137, 54, 0.1);
+    color: var(--warning);
+}
+
+.priority-Medium {
+    background: rgba(66, 153, 225, 0.1);
+    color: var(--info);
+}
+
+.priority-Low {
+    background: rgba(113, 128, 150, 0.1);
+    color: var(--gray);
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-pending_clerk {
+    background: rgba(66, 153, 225, 0.1);
+    color: var(--info);
+}
+
+.status-pending_admin {
+    background: rgba(237, 137, 54, 0.1);
+    color: var(--warning);
+}
+
+.status-approved {
+    background: rgba(72, 187, 120, 0.1);
+    color: var(--success);
+}
+
+.status-rejected {
+    background: rgba(245, 101, 101, 0.1);
+    color: var(--danger);
+}
+
+/* Photo Upload Area */
+.photo-upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.photo-upload-area:hover {
+    border-color: var(--primary);
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.photo-preview {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+}
+
+.remove-photo {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Request Details Modal */
+.details-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.details-section:last-child {
+    border-bottom: none;
+}
+
+.details-section h6 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.info-row {
+    display: flex;
+    margin-bottom: 0.75rem;
+}
+
+.info-label {
+    width: 140px;
+    font-weight: 500;
+    color: var(--gray);
+}
+
+.info-value {
+    flex: 1;
+    color: var(--dark);
+}
+
+/* Quotation Table */
+.quotation-table {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.quotation-table th {
+    background: var(--light);
+}
+
+.total-amount {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: right;
+    margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .info-row {
+        flex-direction: column;
+    }
+    
+    .info-label {
+        width: 100%;
+        margin-bottom: 0.25rem;
+    }
+    
+    .photo-preview img {
+        height: 80px;
+    }
+}

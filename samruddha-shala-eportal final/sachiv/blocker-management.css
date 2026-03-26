@@ -1,0 +1,198 @@
+/* Sachiv Blocker Management Styles */
+
+/* Priority Badges */
+.priority-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.priority-high {
+    background: rgba(245, 101, 101, 0.1);
+    color: var(--danger);
+}
+
+.priority-medium {
+    background: rgba(237, 137, 54, 0.1);
+    color: var(--warning);
+}
+
+.priority-low {
+    background: rgba(66, 153, 225, 0.1);
+    color: var(--info);
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-new {
+    background: rgba(66, 153, 225, 0.1);
+    color: var(--info);
+}
+
+.status-in_progress {
+    background: rgba(237, 137, 54, 0.1);
+    color: var(--warning);
+}
+
+.status-escalated {
+    background: rgba(245, 101, 101, 0.1);
+    color: var(--danger);
+}
+
+.status-resolved {
+    background: rgba(72, 187, 120, 0.1);
+    color: var(--success);
+}
+
+/* Blocker Details Modal */
+.details-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.details-section:last-child {
+    border-bottom: none;
+}
+
+.details-section h6 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.info-row {
+    display: flex;
+    margin-bottom: 0.75rem;
+}
+
+.info-label {
+    width: 130px;
+    font-weight: 500;
+    color: var(--gray);
+}
+
+.info-value {
+    flex: 1;
+    color: var(--dark);
+}
+
+/* Work Context Card */
+.work-context {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.work-context h6 {
+    color: white;
+    margin-bottom: 0.75rem;
+}
+
+.work-context .info-row {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.work-context .info-label {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Comments Section */
+.comments-section {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.comment-item {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.comment-author {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--dark);
+}
+
+.comment-date {
+    font-size: 0.75rem;
+    color: var(--gray);
+}
+
+.comment-text {
+    font-size: 0.875rem;
+    color: var(--gray);
+    line-height: 1.4;
+}
+
+/* Impact Analysis */
+.impact-card {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 0.75rem;
+    text-align: center;
+}
+
+.impact-value {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.impact-label {
+    font-size: 0.75rem;
+    color: var(--gray);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .info-row {
+        flex-direction: column;
+    }
+    
+    .info-label {
+        width: 100%;
+        margin-bottom: 0.25rem;
+    }
+    
+    .impact-card {
+        margin-bottom: 0.5rem;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .blockers-table {
+        min-width: 700px;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.blocker-row {
+    animation: fadeIn 0.3s ease;
+}

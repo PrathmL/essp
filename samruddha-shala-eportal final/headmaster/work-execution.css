@@ -1,0 +1,112 @@
+/* Head Master Work Execution Styles */
+
+/* Work Row Status */
+.update-overdue {
+    color: var(--danger);
+    font-weight: bold;
+}
+
+.update-on-time {
+    color: var(--success);
+}
+
+/* Stage Progress in Modal */
+.stage-item {
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background: var(--light);
+    border-radius: 8px;
+}
+
+.stage-name {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.stage-progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0.5rem 0;
+}
+
+.stage-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+/* Photo Upload */
+.photo-upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.photo-upload-area:hover {
+    border-color: var(--primary);
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.photo-preview {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+}
+
+.remove-photo {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Financial Form */
+.financial-input {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+/* Material Consumption Table */
+.material-row {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    background: var(--light);
+    border-radius: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stage-item {
+        padding: 0.5rem;
+    }
+    
+    .photo-preview img {
+        height: 80px;
+    }
+    
+    .financial-input {
+        margin-bottom: 1rem;
+    }
+}

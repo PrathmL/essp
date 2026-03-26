@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Work Monitoring - Admin | Samruddha Shala</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightbox2@2.11.3/dist/css/lightbox.min.css">
+    
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="../common/css/common.css">
+    <link rel="stylesheet" href="../common/css/navbar.css">
+    <link rel="stylesheet" href="../common/css/sidebar.css">
+    <link rel="stylesheet" href="../common/css/footer.css">
+    
+    <!-- Page Specific CSS -->
+    <link rel="stylesheet" href="work-monitoring.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Navbar -->
+        <div id="navbar-container"></div>
+        
+        <!-- Page Content -->
+        <div class="page-content">
+            <div class="container-fluid p-4">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="mb-1"><i class="fas fa-chart-line me-2 text-primary"></i>Work Monitoring</h4>
+                        <p class="text-muted mb-0">Track and monitor all works across the district</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline-primary me-2" onclick="exportWorks()">
+                            <i class="fas fa-download me-2"></i>Export
+                        </button>
+                        <button class="btn btn-primary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt me-2"></i>Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="stat-value" id="totalWorks">0</div>
+                            <div class="stat-label">Total Works</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="stat-value" id="activeWorks">0</div>
+                            <div class="stat-label">Active Works</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-value" id="completedWorks">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-value" id="overdueWorks">0</div>
+                            <div class="stat-label">Overdue</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filters -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" id="filterStatus" onchange="applyFilters()">
+                                    <option value="all">All Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="in_progress">In Progress</option>
+                                    <option value="on_hold">On Hold</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Taluka</label>
+                                <select class="form-select" id="filterTaluka" onchange="applyFilters()">
+                                    <option value="all">All Talukas</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">School</label>
+                                <select class="form-select" id="filterSchool" onchange="applyFilters()">
+                                    <option value="all">All Schools</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Progress Range</label>
+                                <select class="form-select" id="filterProgress" onchange="applyFilters()">
+                                    <option value="all">All Progress</option>
+                                    <option value="0-25">0-25%</option>
+                                    <option value="25-50">25-50%</option>
+                                    <option value="50-75">50-75%</option>
+                                    <option value="75-100">75-100%</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="d-flex gap-2">
+                                    <input type="text" class="form-control" id="searchInput" 
+                                           placeholder="Search by work code, title, or school..." 
+                                           onkeyup="applyFilters()">
+                                    <button class="btn btn-outline-secondary" onclick="resetFilters()">
+                                        <i class="fas fa-undo me-2"></i>Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Works Grid View / List View Toggle -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary active" id="gridViewBtn" onclick="setView('grid')">
+                            <i class="fas fa-th-large me-1"></i>Grid View
+                        </button>
+                        <button class="btn btn-outline-primary" id="listViewBtn" onclick="setView('list')">
+                            <i class="fas fa-list me-1"></i>List View
+                        </button>
+                    </div>
+                    <div class="text-muted small" id="worksCount"></div>
+                </div>
+                
+                <!-- Works Grid View -->
+                <div id="worksGrid" class="row g-4">
+                    <!-- Dynamic grid content -->
+                </div>
+                
+                <!-- Works List View (Table) -->
+                <div id="worksList" style="display: none;">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table class="table" id="worksTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Work Code</th>
+                                            <th>Title</th>
+                                            <th>School</th>
+                                            <th>Taluka</th>
+                                            <th>Progress</th>
+                                            <th>Status</th>
+                                            <th>Last Update</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="worksTableBody">
+                                        <tr>
+                                            <td colspan="8" class="text-center">Loading...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="d-flex justify-content-center mt-4" id="pagination">
+                    <nav>
+                        <ul class="pagination"></ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div id="footer-container"></div>
+    </div>
+    
+    <!-- Work Details Modal -->
+    <div class="modal fade" id="workDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-info-circle me-2"></i>Work Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="workDetailsContent">
+                    <!-- Dynamic content -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="generateWorkReport()">
+                        <i class="fas fa-file-pdf me-2"></i>Generate Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Update Timeline Modal -->
+    <div class="modal fade" id="timelineModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-history me-2"></i>Work Timeline</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="timelineContent">
+                    <!-- Dynamic timeline -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Photo Gallery Modal -->
+    <div class="modal fade" id="photoGalleryModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-images me-2"></i>Photo Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="photoGalleryContent">
+                    <!-- Dynamic gallery -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightbox2@2.11.3/dist/js/lightbox.min.js"></script>
+    
+    <!-- Common JS -->
+    <script src="../common/js/auth.js"></script>
+    <script src="../common/js/components.js"></script>
+    <script src="../common/js/sidebar-config.js"></script>
+    <script src="../common/js/mock-data.js"></script>
+    
+    <!-- Page Specific JS -->
+    <script src="work-monitoring.js"></script>
+</body>
+</html>

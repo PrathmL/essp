@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Clerk Dashboard - Samruddha Shala</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="../common/css/common.css">
+    <link rel="stylesheet" href="../common/css/navbar.css">
+    <link rel="stylesheet" href="../common/css/sidebar.css">
+    <link rel="stylesheet" href="../common/css/footer.css">
+    
+    <!-- Page Specific CSS -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Navbar -->
+        <div id="navbar-container"></div>
+        
+        <!-- Page Content -->
+        <div class="page-content">
+            <div class="container-fluid p-4">
+                <!-- Welcome Section -->
+                <div class="welcome-section animate-slide-up">
+                    <h2>Welcome back, <span id="clerkName">Clerk</span>!</h2>
+                    <p>Manage inventory and work requests for <span id="schoolName">ZP School Pune</span></p>
+                </div>
+                
+                <!-- Statistics Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.1s">
+                            <div class="stat-icon">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <div class="stat-value" id="totalMaterials">0</div>
+                            <div class="stat-label">Total Materials</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.2s">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-value" id="lowStockItems">0</div>
+                            <div class="stat-label">Low Stock Items</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.3s">
+                            <div class="stat-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="stat-value" id="pendingRequests">0</div>
+                            <div class="stat-label">Pending Work Requests</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.4s">
+                            <div class="stat-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="stat-value" id="activeWorks">0</div>
+                            <div class="stat-label">Active Works</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row g-4 mb-4">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.5s">
+                            <div class="stat-icon">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                            <div class="stat-value" id="inventoryValue">₹0</div>
+                            <div class="stat-label">Inventory Value</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.6s">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-value" id="monthlyConsumption">0</div>
+                            <div class="stat-label">Monthly Consumption</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.7s">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-value" id="approvedQuotes">0</div>
+                            <div class="stat-label">Approved Quotes</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.8s">
+                            <div class="stat-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="stat-value" id="alertsCount">0</div>
+                            <div class="stat-label">Active Alerts</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts Row -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-8">
+                        <div class="card animate-slide-up" style="animation-delay: 0.9s">
+                            <div class="card-header">
+                                <h6><i class="fas fa-chart-line me-2"></i>Monthly Consumption Trend</h6>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="consumptionChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card animate-slide-up" style="animation-delay: 1s">
+                            <div class="card-header">
+                                <h6><i class="fas fa-chart-pie me-2"></i>Stock by Category</h6>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="categoryChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Low Stock Alerts -->
+                <div class="card animate-slide-up" style="animation-delay: 1.1s">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6><i class="fas fa-exclamation-triangle me-2 text-warning"></i>Low Stock Alerts</h6>
+                        <a href="inventory.html" class="btn btn-sm btn-outline-primary">Manage Inventory</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="lowStockAlerts">
+                            <div class="text-center py-3 text-muted">Loading alerts...</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pending Work Requests -->
+                <div class="card animate-slide-up mt-4" style="animation-delay: 1.2s">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6><i class="fas fa-clipboard-list me-2"></i>Pending Work Requests</h6>
+                        <a href="work-requests.html" class="btn btn-sm btn-outline-primary">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Request ID</th>
+                                        <th>Title</th>
+                                        <th>Priority</th>
+                                        <th>Request Date</th>
+                                        <th>Days Pending</th>
+                                        <th>Action</th>
+                                    </thead>
+                                <tbody id="pendingRequestsTable">
+                                    <tr><td colspan="6" class="text-center">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div id="footer-container"></div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Common JS -->
+    <script src="../common/js/auth.js"></script>
+    <script src="../common/js/components.js"></script>
+    <script src="../common/js/sidebar-config.js"></script>
+    <script src="../common/js/mock-data.js"></script>
+    
+    <!-- Page Specific JS -->
+    <script src="dashboard.js"></script>
+</body>
+</html>

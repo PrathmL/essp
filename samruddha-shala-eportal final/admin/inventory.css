@@ -1,0 +1,134 @@
+/* Inventory Overview Page Styles */
+
+/* Stat Cards */
+.stat-card {
+    cursor: default;
+}
+
+/* School Selector */
+#schoolSelect {
+    max-width: 300px;
+    margin-left: auto;
+}
+
+/* School Inventory Table */
+.school-inventory-table {
+    margin-top: 1rem;
+}
+
+.school-inventory-table th {
+    background: var(--light);
+}
+
+/* Alert Items */
+.alert-item {
+    padding: 1rem;
+    border-left: 4px solid;
+    margin-bottom: 1rem;
+    background: var(--light);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.alert-item:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-sm);
+}
+
+.alert-item.critical {
+    border-left-color: var(--danger);
+}
+
+.alert-item.warning {
+    border-left-color: var(--warning);
+}
+
+.alert-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.alert-message {
+    font-size: 0.875rem;
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+}
+
+.alert-school {
+    font-size: 0.75rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.alert-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/* Material Details */
+.material-info {
+    margin-bottom: 1.5rem;
+}
+
+.school-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.school-item {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.school-item:hover {
+    background: white;
+    box-shadow: var(--shadow-sm);
+    transform: translateX(5px);
+}
+
+.school-name {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.school-stock {
+    font-size: 0.875rem;
+    color: var(--gray);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #schoolSelect {
+        max-width: 100%;
+        margin-top: 1rem;
+    }
+    
+    .alert-actions {
+        flex-direction: column;
+    }
+    
+    .alert-actions .btn {
+        width: 100%;
+    }
+}
+
+/* Chart Containers */
+canvas {
+    max-height: 300px;
+    width: 100%;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.alert-item {
+    animation: fadeIn 0.3s ease;
+}

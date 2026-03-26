@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Sachiv Dashboard - Samruddha Shala</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="../common/css/common.css">
+    <link rel="stylesheet" href="../common/css/navbar.css">
+    <link rel="stylesheet" href="../common/css/sidebar.css">
+    <link rel="stylesheet" href="../common/css/footer.css">
+    
+    <!-- Page Specific CSS -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Navbar -->
+        <div id="navbar-container"></div>
+        
+        <!-- Page Content -->
+        <div class="page-content">
+            <div class="container-fluid p-4">
+                <!-- Welcome Section -->
+                <div class="welcome-section animate-slide-up">
+                    <h2>Welcome back, <span id="sachivName">Sachiv</span>!</h2>
+                    <p>Here's the overview of your taluka - <span id="talukaName">Pune Taluka</span></p>
+                </div>
+                
+                <!-- Statistics Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.1s">
+                            <div class="stat-icon">
+                                <i class="fas fa-school"></i>
+                            </div>
+                            <div class="stat-value" id="totalSchools">0</div>
+                            <div class="stat-label">Schools in Taluka</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.2s">
+                            <div class="stat-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="stat-value" id="activeWorks">0</div>
+                            <div class="stat-label">Active Works</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.3s">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-value" id="completedWorks">0</div>
+                            <div class="stat-label">Completed Works</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.4s">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-value" id="pendingVerification">0</div>
+                            <div class="stat-label">Pending Verification</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row g-4 mb-4">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.5s">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-value" id="activeBlockers">0</div>
+                            <div class="stat-label">Active Blockers</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.6s">
+                            <div class="stat-icon">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                            <div class="stat-value" id="totalFunds">₹0</div>
+                            <div class="stat-label">Total Funds Allocated</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.7s">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-value" id="completionRate">0%</div>
+                            <div class="stat-label">Completion Rate</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card animate-slide-up" style="animation-delay: 0.8s">
+                            <div class="stat-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="stat-value" id="overdueWorks">0</div>
+                            <div class="stat-label">Overdue Works</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts Row -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-8">
+                        <div class="card animate-slide-up" style="animation-delay: 0.9s">
+                            <div class="card-header">
+                                <h6><i class="fas fa-chart-line me-2"></i>Work Progress Trend</h6>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="progressTrendChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card animate-slide-up" style="animation-delay: 1s">
+                            <div class="card-header">
+                                <h6><i class="fas fa-chart-pie me-2"></i>Work Status Distribution</h6>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="statusChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- School Performance Table -->
+                <div class="card animate-slide-up" style="animation-delay: 1.1s">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6><i class="fas fa-chart-simple me-2"></i>School Performance Overview</h6>
+                        <a href="school-performance.html" class="btn btn-sm btn-outline-primary">View Details</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>School Name</th>
+                                        <th>Total Works</th>
+                                        <th>Completed</th>
+                                        <th>In Progress</th>
+                                        <th>Completion %</th>
+                                        <th>Last Update</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="schoolPerformanceTable">
+                                    <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Alerts -->
+                <div class="card animate-slide-up mt-4" style="animation-delay: 1.2s">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6><i class="fas fa-bell me-2"></i>Recent Alerts</h6>
+                        <a href="alerts.html" class="btn btn-sm btn-outline-primary">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentAlerts">
+                            <div class="text-center text-muted py-3">Loading alerts...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div id="footer-container"></div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Common JS -->
+    <script src="../common/js/auth.js"></script>
+    <script src="../common/js/components.js"></script>
+    <script src="../common/js/sidebar-config.js"></script>
+    <script src="../common/js/mock-data.js"></script>
+    
+    <!-- Page Specific JS -->
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Inventory Management - Clerk | Samruddha Shala</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="../common/css/common.css">
+    <link rel="stylesheet" href="../common/css/navbar.css">
+    <link rel="stylesheet" href="../common/css/sidebar.css">
+    <link rel="stylesheet" href="../common/css/footer.css">
+    
+    <!-- Page Specific CSS -->
+    <link rel="stylesheet" href="inventory.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Navbar -->
+        <div id="navbar-container"></div>
+        
+        <!-- Page Content -->
+        <div class="page-content">
+            <div class="container-fluid p-4">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="mb-1"><i class="fas fa-boxes me-2 text-primary"></i>Inventory Management</h4>
+                        <p class="text-muted mb-0">Manage materials, track stock levels, and monitor consumption</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addMaterialModal">
+                            <i class="fas fa-plus me-2"></i>Add New Material
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-cubes"></i>
+                            </div>
+                            <div class="stat-value" id="totalMaterials">0</div>
+                            <div class="stat-label">Total Materials</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                            <div class="stat-value" id="totalValue">₹0</div>
+                            <div class="stat-label">Total Inventory Value</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-value" id="lowStockCount">0</div>
+                            <div class="stat-label">Low Stock Items</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-value" id="monthlyConsumption">₹0</div>
+                            <div class="stat-label">Monthly Consumption</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-4" id="inventoryTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="materials-tab" data-bs-toggle="tab" data-bs-target="#materials" type="button" role="tab">
+                            <i class="fas fa-cube me-2"></i>Materials
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="low-stock-tab" data-bs-toggle="tab" data-bs-target="#low-stock" type="button" role="tab">
+                            <i class="fas fa-exclamation-triangle me-2"></i>Low Stock Alerts
+                            <span class="badge bg-danger ms-2" id="lowStockBadge">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="consumption-tab" data-bs-toggle="tab" data-bs-target="#consumption" type="button" role="tab">
+                            <i class="fas fa-chart-line me-2"></i>Consumption History
+                        </button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content">
+                    <!-- Materials Tab -->
+                    <div class="tab-pane fade show active" id="materials" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6><i class="fas fa-list me-2"></i>Materials List</h6>
+                                <div>
+                                    <input type="text" class="form-control form-control-sm" id="searchMaterial" placeholder="Search materials..." style="width: 200px;">
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-container">
+                                    <table class="table" id="materialsTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Material Name</th>
+                                                <th>Category</th>
+                                                <th>Current Stock</th>
+                                                <th>Unit</th>
+                                                <th>Min Level</th>
+                                                <th>Status</th>
+                                                <th>Unit Price</th>
+                                                <th>Total Value</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="materialsTableBody">
+                                            <tr><td colspan="9" class="text-center">Loading...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Low Stock Tab -->
+                    <div class="tab-pane fade" id="low-stock" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6><i class="fas fa-exclamation-triangle me-2"></i>Low Stock Alerts</h6>
+                            </div>
+                            <div class="card-body" id="lowStockList">
+                                <div class="text-center py-5">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Consumption History Tab -->
+                    <div class="tab-pane fade" id="consumption" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6><i class="fas fa-chart-line me-2"></i>Material Consumption History</h6>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="consumptionHistoryChart" height="300"></canvas>
+                                <div class="table-container mt-4">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Material</th>
+                                                <th>Quantity</th>
+                                                <th>Unit</th>
+                                                <th>Used For</th>
+                                                <th>Work Code</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="consumptionHistoryBody">
+                                            <tr><td colspan="6" class="text-center">Loading...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div id="footer-container"></div>
+    </div>
+    
+    <!-- Add Material Modal -->
+    <div class="modal fade" id="addMaterialModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-plus me-2"></i>Add New Material</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addMaterialForm">
+                        <div class="mb-3">
+                            <label class="form-label">Material Name *</label>
+                            <input type="text" class="form-control" id="materialName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category *</label>
+                            <select class="form-select" id="materialCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Construction">Construction</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Paint">Paint</option>
+                                <option value="Finishing">Finishing</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Tools">Tools</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Unit of Measurement *</label>
+                            <select class="form-select" id="materialUnit" required>
+                                <option value="">Select Unit</option>
+                                <option value="bags">Bags</option>
+                                <option value="kg">Kilograms (kg)</option>
+                                <option value="pieces">Pieces</option>
+                                <option value="liters">Liters</option>
+                                <option value="meters">Meters</option>
+                                <option value="sq ft">Square Feet</option>
+                                <option value="cft">Cubic Feet</option>
+                                <option value="boxes">Boxes</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Initial Stock Quantity</label>
+                            <input type="number" class="form-control" id="materialStock" value="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Minimum Stock Level (Alert Threshold)</label>
+                            <input type="number" class="form-control" id="materialMinLevel" value="10">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Unit Price (₹)</label>
+                            <input type="number" class="form-control" id="materialPrice" value="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="materialDescription" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="addMaterial()">Add Material</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Update Stock Modal -->
+    <div class="modal fade" id="updateStockModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-exchange-alt me-2"></i>Update Stock</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="updateStockForm">
+                        <input type="hidden" id="updateMaterialId">
+                        <div class="mb-3">
+                            <label class="form-label">Material</label>
+                            <input type="text" class="form-control" id="updateMaterialName" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Current Stock</label>
+                            <input type="text" class="form-control" id="currentStock" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Transaction Type</label>
+                            <select class="form-select" id="transactionType" onchange="toggleTransactionFields()">
+                                <option value="in">Stock In (Purchase/Addition)</option>
+                                <option value="out">Stock Out (Issued/Used)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Quantity *</label>
+                            <input type="number" class="form-control" id="stockQuantity" required>
+                        </div>
+                        <div class="mb-3" id="purposeField" style="display:none;">
+                            <label class="form-label">Purpose / Work</label>
+                            <select class="form-select" id="stockPurpose">
+                                <option value="">Select Work</option>
+                            </select>
+                        </div>
+                        <div class="mb-3" id="supplierField">
+                            <label class="form-label">Supplier / Source</label>
+                            <input type="text" class="form-control" id="stockSource">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Remarks</label>
+                            <textarea class="form-control" id="stockRemarks" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="updateStock()">Update Stock</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Edit Material Modal -->
+    <div class="modal fade" id="editMaterialModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Edit Material</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editMaterialForm">
+                        <input type="hidden" id="editMaterialId">
+                        <div class="mb-3">
+                            <label class="form-label">Material Name *</label>
+                            <input type="text" class="form-control" id="editMaterialName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" id="editMaterialCategory">
+                                <option value="Construction">Construction</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Paint">Paint</option>
+                                <option value="Finishing">Finishing</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Tools">Tools</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Unit of Measurement</label>
+                            <select class="form-select" id="editMaterialUnit">
+                                <option value="bags">Bags</option>
+                                <option value="kg">Kilograms (kg)</option>
+                                <option value="pieces">Pieces</option>
+                                <option value="liters">Liters</option>
+                                <option value="meters">Meters</option>
+                                <option value="sq ft">Square Feet</option>
+                                <option value="cft">Cubic Feet</option>
+                                <option value="boxes">Boxes</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Minimum Stock Level</label>
+                            <input type="number" class="form-control" id="editMaterialMinLevel">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Unit Price (₹)</label>
+                            <input type="number" class="form-control" id="editMaterialPrice">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="editMaterialDescription" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveMaterialEdit()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Common JS -->
+    <script src="../common/js/auth.js"></script>
+    <script src="../common/js/components.js"></script>
+    <script src="../common/js/sidebar-config.js"></script>
+    <script src="../common/js/mock-data.js"></script>
+    
+    <!-- Page Specific JS -->
+    <script src="inventory.js"></script>
+</body>
+</html>

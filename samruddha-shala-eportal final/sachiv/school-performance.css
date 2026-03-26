@@ -1,0 +1,170 @@
+/* Sachiv School Performance Styles */
+
+/* Ranking Table */
+.ranking-table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.ranking-table tbody tr:hover {
+    background: var(--light);
+    cursor: pointer;
+}
+
+.rank-1 {
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), transparent);
+}
+
+.rank-2 {
+    background: linear-gradient(90deg, rgba(192, 192, 192, 0.1), transparent);
+}
+
+.rank-3 {
+    background: linear-gradient(90deg, rgba(205, 127, 50, 0.1), transparent);
+}
+
+.medal {
+    font-size: 1.25rem;
+}
+
+.medal-gold {
+    color: #ffd700;
+}
+
+.medal-silver {
+    color: #c0c0c0;
+}
+
+.medal-bronze {
+    color: #cd7f32;
+}
+
+/* Status Badges */
+.school-status {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-excellent {
+    background: rgba(72, 187, 120, 0.1);
+    color: #48bb78;
+}
+
+.status-good {
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+}
+
+.status-average {
+    background: rgba(237, 137, 54, 0.1);
+    color: #ed8936;
+}
+
+.status-poor {
+    background: rgba(245, 101, 101, 0.1);
+    color: #f56565;
+}
+
+/* Metric Items */
+.metric-item {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.metric-item:last-child {
+    border-bottom: none;
+}
+
+.metric-label {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-bottom: 0.25rem;
+}
+
+.metric-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+/* Insight Items */
+.insight-item {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+
+.insight-item:last-child {
+    border-bottom: none;
+}
+
+/* School Details Modal */
+.school-detail-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.school-detail-section:last-child {
+    border-bottom: none;
+}
+
+.school-detail-section h6 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.work-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.work-item {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.work-title {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.work-meta {
+    font-size: 0.75rem;
+    color: var(--gray);
+}
+
+/* Progress Bar */
+.progress-sm {
+    height: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ranking-table {
+        min-width: 600px;
+    }
+    
+    .metric-item {
+        padding: 0.5rem;
+    }
+    
+    .insight-item {
+        font-size: 0.75rem;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ranking-table tbody tr {
+    animation: fadeIn 0.3s ease;
+}

@@ -1,0 +1,135 @@
+/* Clerk Inventory Management Styles */
+
+/* Stat Cards */
+.stat-card {
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Low Stock Items */
+.low-stock-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid;
+    transition: all 0.3s ease;
+}
+
+.low-stock-card.critical {
+    border-left-color: var(--danger);
+}
+
+.low-stock-card.warning {
+    border-left-color: var(--warning);
+}
+
+.low-stock-card:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-sm);
+}
+
+.stock-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.stock-name {
+    font-weight: 600;
+}
+
+.stock-status {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+}
+
+.stock-status.critical {
+    background: rgba(245, 101, 101, 0.1);
+    color: var(--danger);
+}
+
+.stock-status.warning {
+    background: rgba(237, 137, 54, 0.1);
+    color: var(--warning);
+}
+
+.stock-details {
+    margin: 0.75rem 0;
+    font-size: 0.875rem;
+    color: var(--gray);
+}
+
+.stock-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+/* Consumption Table */
+.consumption-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Table Styles */
+.table td, .table th {
+    vertical-align: middle;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-normal {
+    background: rgba(72, 187, 120, 0.1);
+    color: var(--success);
+}
+
+.status-low {
+    background: rgba(237, 137, 54, 0.1);
+    color: var(--warning);
+}
+
+.status-critical {
+    background: rgba(245, 101, 101, 0.1);
+    color: var(--danger);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stock-header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .stock-actions {
+        flex-wrap: wrap;
+    }
+    
+    .stock-actions .btn {
+        flex: 1;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.low-stock-card {
+    animation: fadeIn 0.3s ease;
+}

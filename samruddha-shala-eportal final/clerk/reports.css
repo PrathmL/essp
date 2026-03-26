@@ -1,0 +1,120 @@
+/* Clerk Reports Styles */
+
+/* KPI Cards */
+.kpi-card {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.kpi-value {
+    font-size: 1.75rem;
+    font-weight: bold;
+}
+
+.kpi-label {
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+
+/* Stock Table */
+.stock-table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.stock-table tbody tr:hover {
+    background: var(--light);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-normal {
+    background: rgba(72, 187, 120, 0.1);
+    color: var(--success);
+}
+
+.status-low {
+    background: rgba(237, 137, 54, 0.1);
+    color: var(--warning);
+}
+
+.status-critical {
+    background: rgba(245, 101, 101, 0.1);
+    color: var(--danger);
+}
+
+/* Valuation Cards */
+.valuation-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.valuation-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.valuation-label {
+    font-size: 0.875rem;
+    color: var(--gray);
+}
+
+/* Procurement Table */
+.procurement-item {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Chart Containers */
+canvas {
+    max-height: 300px;
+    width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .kpi-value {
+        font-size: 1.25rem;
+    }
+    
+    .valuation-value {
+        font-size: 1.25rem;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .sidebar, .top-navbar, .footer, .btn, .nav-tabs, .card-header .btn {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+    
+    body {
+        background: white !important;
+    }
+}
